@@ -1,34 +1,42 @@
-if (window.matchMedia('(max-width: 800px)').matches) {
-  const preview = document.querySelector('.mobile-preview');
-  const items = document.querySelectorAll('.work-item');
-  let activeItem = null;
+const touchOrSmall = window.matchMedia('(max-width: 800px), (hover: none)');
+const preview = document.querySelector('.mobile-preview');
+let activeItem = null;
 
-  items.forEach(item => {
-    item.addEventListener('click', () => {
-      if (activeItem === item) {
-        preview.classList.remove('is-active');
-        activeItem = null;
-        return;
-      }
+const openLink = item => {
+  if (item?.dataset.link) window.open(item.dataset.link, '_blank', 'noopener');
+};
 
-      activeItem = item;
-      const cols = item.querySelectorAll(':scope > div');
+const closePreview = () => {
+  preview.classList.remove('is-active');
+  activeItem = null;
+};
 
-      preview.querySelector('img').src = item.dataset.img || '';
-      preview.querySelector('.mobile-preview-title').textContent = cols[2]?.textContent.trim() || '';
-      preview.querySelector('.mobile-preview-context').textContent = cols[1]?.textContent.trim() || '';
-      preview.querySelector('.mobile-preview-year').textContent = cols[0]?.textContent.trim() || '';
-      preview.querySelector('.mobile-preview-format').textContent = cols[3]?.textContent.trim() || '';
-      preview.querySelector('.mobile-preview-with').textContent = item.dataset.with || '';
-      preview.querySelector('.mobile-preview-location').textContent = item.dataset.location || '';
-      preview.querySelector('.mobile-preview-description').textContent = item.dataset.description || '';
+document.querySelectorAll('.work-item').forEach(item => {
+  item.addEventListener('click', () => {
+    // Mouse on a large screen: watch straight away (hover already previews)
+    if (!touchOrSmall.matches) return openLink(item);
 
-      preview.classList.add('is-active');
-    });
+    // Tapping the same row again closes the preview
+    if (activeItem === item) return closePreview();
+
+    activeItem = item;
+    const cols = item.querySelectorAll(':scope > div');
+    const fill = (name, text) => {
+      preview.querySelector(`.mobile-preview-${name}`).textContent = text || '';
+    };
+
+    preview.querySelector('img').src = item.dataset.img || '';
+    fill('year', cols[0]?.textContent.trim());
+    fill('context', cols[1]?.textContent.trim());
+    fill('title', cols[2]?.textContent.trim());
+    fill('format', cols[3]?.textContent.trim());
+    fill('with', item.dataset.with);
+    fill('location', item.dataset.location);
+    fill('description', item.dataset.description);
+
+    preview.classList.add('is-active');
   });
+});
 
-  preview?.querySelector('.mobile-preview-close').addEventListener('click', () => {
-    preview.classList.remove('is-active');
-    activeItem = null;
-  });
-}
+preview.querySelector('img').addEventListener('click', () => openLink(activeItem));
+preview.querySelector('.mobile-preview-close').addEventListener('click', closePreview);
