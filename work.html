@@ -23,7 +23,7 @@
   <div class="page-wrapper">
 
 <div class="upper-title">
-  WORK
+  Projects
 </div>
 
 <a href="index.html" class="home-link">
@@ -419,7 +419,25 @@ An archive of exhibitions is over on <a class="highlight blur-text" href="https:
   <!-- Scripts -->
   <script src="cursor.js"></script>
   <script src="work.js"></script>
-  <script src="gsap.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.fromTo(".upper-title",
+    { xPercent: 0 },
+    {
+      xPercent: -15,
+      ease: "none",
+      force3D: true,
+      scrollTrigger: {
+        start: 0,
+        end: 400,
+        scrub: 1
+      }
+    }
+  );
+</script>
   <script src="scroll.js"></script>
 
     <!-- HOVER PREVIEW -->
