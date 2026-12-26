@@ -57,21 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animateLogo);
   }
  
-  const handleScroll = () => {
-    const scrollY = window.scrollY;
-    const screenHeight = window.innerHeight;
-    if (lowerTitle) {
-      const heroHeight = hero.offsetHeight || screenHeight;
-      const fadeDistance =
-        window.innerWidth <= 800
-          ? heroHeight * 0.6
-          : heroHeight * 0.3;
- 
-      let opacity = 1 - scrollY / fadeDistance;
-      opacity = Math.max(0, Math.min(1, opacity));
-      lowerTitle.style.opacity = opacity;
-    }
- 
     /* ----------------------
        Video Click
     ---------------------- */
@@ -88,6 +73,21 @@ document.querySelectorAll('.video-wrapper').forEach(wrapper => {
     this.appendChild(iframe);
   });
 });
+
+  const handleScroll = () => {
+    const scrollY = window.scrollY;
+    const screenHeight = window.innerHeight;
+    if (lowerTitle) {
+      const heroHeight = hero.offsetHeight || screenHeight;
+      const fadeDistance =
+        window.innerWidth <= 800
+          ? heroHeight * 0.6
+          : heroHeight * 0.3;
+ 
+      let opacity = 1 - scrollY / fadeDistance;
+      opacity = Math.max(0, Math.min(1, opacity));
+      lowerTitle.style.opacity = opacity;
+    }
 
     /* ----------------------
        Scroll-title brackets
