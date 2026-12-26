@@ -565,9 +565,11 @@ e     #+   :
   text-align: center;
   font-family: 'BN Axel Grotesk', sans-serif;
   font-size: clamp(60px, 13vw, 180px);
+  font-weight: 600;
   line-height: 0.45;
-  letter-spacing: 0.005em;
-  color: #ff9054;
+  letter-spacing: -0.04em;
+  color: #ff9054ba;
+  opacity: 0.6;
   filter: none;
   text-shadow: 0 0 10px rgba(0, 0, 0, 0);
   white-space: nowrap;
