@@ -1424,7 +1424,7 @@ e     #+   :
   font-size: 12px;
   font-weight: 400;
   color: #121212;
-  cursor: grab;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.3s ease;
   z-index: 50;
 }
